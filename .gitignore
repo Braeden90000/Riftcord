@@ -1,0 +1,18 @@
+node_modules/
+dist/
+build/
+out/
+*.log
+.DS_Store
+Thumbs.db
+
+# Electron userData (never present here, but just in case)
+*.session
+tokens.json
+settings.json
+message-log.json
+
+# Editor / OS
+.vscode/
+.idea/
+*.swp

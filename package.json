@@ -1,0 +1,17 @@
+{
+  "name": "riftcord",
+  "version": "0.0.1",
+  "description": "Custom multi-account Discord client",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "electron .",
+    "prebuild": "node scripts/make-icon.js",
+    "build": "electron-packager . Riftcord --platform=win32 --arch=x64 --out=dist --overwrite --icon=build/icon.ico --ignore=^/dist --ignore=^/scripts --ignore=^/_syntax_check --ignore=\\.gitignore",
+    "postbuild": "node scripts/make-shortcut.js"
+  },
+  "devDependencies": {
+    "@electron/packager": "^18.3.6",
+    "electron": "^33.2.0",
+    "png-to-ico": "^3.0.1"
+  }
+}

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Riftcord</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="titlebar">
+    <div class="titlebar-drag">
+      <div class="logo-dot"></div>
+      <span class="app-title">Riftcord</span>
+      <span class="app-sub" id="account-count">0 accounts</span>
+    </div>
+
+    <div class="titlebar-actions">
+      <button id="add-account" class="primary" title="Add a new account slot">
+        <span class="plus">+</span> Account
+      </button>
+      <button id="manage-accounts" class="primary-sub" title="Manage accounts">&#9662;</button>
+      <button id="open-console" class="icon-btn-small" title="Console / logs">&gt;_</button>
+      <button id="open-settings" class="icon-btn-small" title="Settings">&#9881;</button>
+      <div class="layout-switch" role="group" aria-label="Pane layout">
+        <button data-layout="1" title="Single pane">▫</button>
+        <button data-layout="2" class="active" title="Split 2">▯▯</button>
+        <button data-layout="3" title="Split 3">▯▯▯</button>
+        <button data-layout="4" title="Grid 4">⊞</button>
+      </div>
+    </div>
+
+    <div class="window-controls">
+      <button id="min" title="Minimize">&#x2013;</button>
+      <button id="max" title="Maximize">&#x25A2;</button>
+      <button id="close" class="close" title="Close">&#x2715;</button>
+    </div>
+  </div>
+
+  <div id="panes" data-layout="2"></div>
+
+  <template id="pane-template">
+    <div class="pane">
+      <div class="pane-header">
+        <div class="pane-title">
+          <span class="pane-dot"></span>
+          <span class="pane-label"></span>
+        </div>
+        <div class="pane-actions">
+          <button data-action="back" title="Back">&#8592;</button>
+          <button data-action="forward" title="Forward">&#8594;</button>
+          <button data-action="reload" title="Reload">&#x21BB;</button>
+          <button data-action="devtools" title="DevTools">&lt;/&gt;</button>
+          <button data-action="rename" title="Rename">&#9998;</button>
+          <button data-action="remove" title="Remove account">&#x2715;</button>
+        </div>
+      </div>
+      <div class="pane-body"></div>
+    </div>
+  </template>
+
+  <template id="empty-pane-template">
+    <div class="pane empty">
+      <div class="empty-inner">
+        <div class="empty-title">Empty slot</div>
+        <div class="empty-sub">Add an account to fill this pane</div>
+        <button class="empty-add">+ Add account</button>
+      </div>
+    </div>
+  </template>
+
+  <script src="renderer.js"></script>
+</body>
+</html>

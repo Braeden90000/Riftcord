@@ -1,0 +1,517 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  height: 100%;
+  font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+  color: #dbdee1;
+  background: #1e1f22;
+  overflow: hidden;
+  user-select: none;
+}
+
+body { display: flex; flex-direction: column; }
+
+/* --- Titlebar --- */
+#titlebar {
+  height: 38px;
+  background: linear-gradient(180deg, #111214 0%, #0e0f11 100%);
+  display: flex;
+  align-items: center;
+  -webkit-app-region: drag;
+  border-bottom: 1px solid #202225;
+  flex-shrink: 0;
+}
+
+.titlebar-drag {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 14px;
+  flex: 1;
+  min-width: 0;
+}
+
+.logo-dot {
+  width: 14px; height: 14px;
+  border-radius: 4px;
+  background: linear-gradient(135deg, #5865f2, #eb459e);
+  box-shadow: 0 0 10px rgba(88, 101, 242, 0.4);
+}
+
+.app-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: #f2f3f5;
+  letter-spacing: 0.3px;
+}
+
+.app-sub {
+  font-size: 11px;
+  color: #80848e;
+  padding: 2px 8px;
+  background: rgba(255, 255, 255, 0.04);
+  border-radius: 10px;
+}
+
+.titlebar-actions {
+  display: flex;
+  gap: 8px;
+  padding: 0 10px;
+  -webkit-app-region: no-drag;
+}
+
+.titlebar-actions button.primary {
+  background: #5865f2;
+  color: white;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 5px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  transition: background 120ms ease;
+}
+.titlebar-actions button.primary:hover { background: #4752c4; }
+.titlebar-actions button.primary-sub {
+  background: #4752c4;
+  color: white;
+  border: none;
+  padding: 6px 8px;
+  border-radius: 5px;
+  font-size: 11px;
+  cursor: pointer;
+  margin-left: -6px;
+  border-left: 1px solid rgba(255, 255, 255, 0.15);
+}
+.titlebar-actions button.primary-sub:hover { background: #3a439a; }
+
+.manage-panel {
+  position: fixed;
+  z-index: 1000;
+  min-width: 280px;
+  max-width: 380px;
+  background: #1a1b1e;
+  border: 1px solid #2b2d31;
+  border-radius: 8px;
+  padding: 6px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.55);
+  font-size: 12px;
+}
+.manage-head {
+  padding: 6px 8px 8px;
+  color: #949ba4;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  border-bottom: 1px solid #2b2d31;
+  margin-bottom: 4px;
+}
+.manage-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 8px;
+  border-radius: 4px;
+  cursor: default;
+}
+.manage-row:hover { background: #2b2d31; }
+.manage-dot {
+  width: 10px; height: 10px;
+  border-radius: 50%;
+  box-shadow: 0 0 6px currentColor;
+  flex-shrink: 0;
+}
+.manage-name {
+  flex: 1;
+  color: #dbdee1;
+  font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.manage-remove {
+  background: transparent;
+  border: none;
+  color: #80848e;
+  width: 24px;
+  height: 24px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 11px;
+  transition: all 100ms ease;
+}
+.manage-remove:hover { background: #da373c; color: white; }
+
+.icon-btn-small {
+  background: #2b2d31;
+  color: #dbdee1;
+  border: none;
+  padding: 4px 8px;
+  border-radius: 5px;
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 11px;
+  cursor: pointer;
+  height: 28px;
+}
+.icon-btn-small:hover { background: #3a3c42; }
+
+/* In-app console */
+.console-panel {
+  position: fixed;
+  right: 12px;
+  bottom: 12px;
+  width: 640px;
+  height: 420px;
+  max-width: 90vw;
+  max-height: 70vh;
+  background: #0f1012;
+  border: 1px solid #2b2d31;
+  border-radius: 10px;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.6);
+  font-family: ui-monospace, Consolas, Monaco, monospace;
+}
+.console-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 12px;
+  border-bottom: 1px solid #2b2d31;
+  background: #16171a;
+  border-radius: 10px 10px 0 0;
+}
+.console-title {
+  font-size: 12px;
+  color: #57f287;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+.console-actions { display: flex; gap: 4px; }
+.console-actions button {
+  background: #2b2d31;
+  color: #dbdee1;
+  border: none;
+  padding: 4px 9px;
+  font-size: 11px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-family: inherit;
+}
+.console-actions button:hover { background: #3a3c42; }
+.console-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 8px 10px;
+  font-size: 11px;
+  line-height: 1.4;
+  color: #b5bac1;
+}
+.console-row {
+  display: block;
+  padding: 1px 0;
+  word-break: break-word;
+  white-space: pre-wrap;
+}
+.console-time { color: #5c5e62; margin-right: 6px; }
+.console-tag  { color: #5865f2; margin-right: 6px; font-weight: 600; }
+.console-tag-warn  .console-tag { color: #f0b232; }
+.console-tag-error .console-tag { color: #da373c; }
+.console-msg  { color: #dbdee1; }
+.titlebar-actions .plus { font-size: 14px; line-height: 1; }
+
+.layout-switch {
+  display: flex;
+  background: #1a1b1e;
+  border-radius: 5px;
+  padding: 2px;
+  border: 1px solid #2b2d31;
+}
+.layout-switch button {
+  background: transparent;
+  border: none;
+  color: #80848e;
+  padding: 4px 10px;
+  font-size: 11px;
+  cursor: pointer;
+  border-radius: 3px;
+  letter-spacing: -1px;
+  transition: all 120ms ease;
+}
+.layout-switch button:hover { color: #dbdee1; }
+.layout-switch button.active {
+  background: #2b2d31;
+  color: #f2f3f5;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.2);
+}
+
+.window-controls {
+  display: flex;
+  -webkit-app-region: no-drag;
+  height: 100%;
+}
+.window-controls button {
+  width: 46px;
+  height: 38px;
+  background: transparent;
+  border: none;
+  color: #b5bac1;
+  font-size: 12px;
+  cursor: pointer;
+  transition: background 100ms ease;
+}
+.window-controls button:hover { background: rgba(255, 255, 255, 0.06); color: #f2f3f5; }
+.window-controls button.close:hover { background: #da373c; color: white; }
+
+/* --- Panes --- */
+#panes {
+  flex: 1;
+  display: grid;
+  gap: 2px;
+  background: #0a0b0d;
+  overflow: hidden;
+  min-height: 0;
+}
+#panes[data-layout="1"] { grid-template-columns: 1fr; grid-template-rows: 1fr; }
+#panes[data-layout="2"] { grid-template-columns: 1fr 1fr; grid-template-rows: 1fr; }
+#panes[data-layout="3"] { grid-template-columns: repeat(3, 1fr); grid-template-rows: 1fr; }
+#panes[data-layout="4"] { grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; }
+
+.pane, .wv-slot {
+  display: flex;
+  flex-direction: column;
+  background: #1e1f22;
+  overflow: hidden;
+  min-width: 0;
+  min-height: 0;
+}
+
+/* When a slot is hidden (not in the current layout) we take it out of grid
+   flow via position:fixed and park it offscreen. The webview element stays
+   in the DOM — its WebContents keeps running, the websocket stays open,
+   and the user remains logged in. visibility:hidden keeps it non-
+   interactive; offscreen positioning avoids display:none which can cause
+   Chromium to throttle the tab. */
+.wv-slot.hidden {
+  position: fixed;
+  left: -10000px;
+  top: 0;
+  width: 1200px;
+  height: 800px;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.pane-header {
+  height: 30px;
+  background: #16171a;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 10px;
+  border-bottom: 1px solid #202225;
+  flex-shrink: 0;
+  cursor: grab;
+  user-select: none;
+  touch-action: none;
+}
+.pane-header:active { cursor: grabbing; }
+
+/* While a drag is in progress, neutralize webviews so they don't swallow
+   the pointermove/pointerup events we need on the document, and dim the
+   element being dragged. */
+body.slot-dragging { cursor: grabbing; }
+body.slot-dragging webview { pointer-events: none; }
+
+.wv-slot.dragging { opacity: 0.45; }
+.wv-slot.drop-target { outline: 2px solid #5865f2; outline-offset: -2px; }
+
+.pane-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #b5bac1;
+  min-width: 0;
+}
+
+.pane-dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  box-shadow: 0 0 6px currentColor;
+}
+
+.pane-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+}
+
+.rename-input {
+  background: #2b2d31;
+  color: #f2f3f5;
+  border: 1px solid #5865f2;
+  outline: none;
+  padding: 1px 6px;
+  border-radius: 3px;
+  font: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  width: 120px;
+  height: 20px;
+}
+
+.pane-actions { display: flex; gap: 1px; }
+.pane-actions button {
+  background: transparent;
+  border: none;
+  color: #80848e;
+  width: 24px;
+  height: 24px;
+  cursor: pointer;
+  border-radius: 3px;
+  font-size: 11px;
+  font-family: inherit;
+  transition: all 100ms ease;
+}
+.pane-actions button:hover { background: #2b2d31; color: #f2f3f5; }
+.pane-actions button[data-action="remove"]:hover { background: #da373c; color: white; }
+
+/* Settings popup */
+.settings-popup {
+  position: fixed;
+  z-index: 1000;
+  width: 380px;
+  background: #1a1b1e;
+  border: 1px solid #2b2d31;
+  border-radius: 10px;
+  padding: 8px;
+  box-shadow: 0 14px 44px rgba(0, 0, 0, 0.6);
+  font-size: 12px;
+}
+.settings-head {
+  padding: 8px 10px 10px;
+  color: #f2f3f5;
+  font-size: 13px;
+  font-weight: 600;
+  border-bottom: 1px solid #2b2d31;
+  margin-bottom: 4px;
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+.settings-sub {
+  font-size: 10px;
+  font-weight: 500;
+  color: #80848e;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+.setting-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.setting-row:hover { background: #202124; }
+.setting-text { flex: 1; min-width: 0; }
+.setting-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: #f2f3f5;
+  margin-bottom: 3px;
+}
+.setting-desc {
+  font-size: 11px;
+  color: #949ba4;
+  line-height: 1.35;
+}
+.toggle-switch {
+  appearance: none;
+  -webkit-appearance: none;
+  flex-shrink: 0;
+  width: 38px;
+  height: 22px;
+  border-radius: 11px;
+  background: #4e5058;
+  position: relative;
+  cursor: pointer;
+  outline: none;
+  transition: background 140ms ease;
+}
+.toggle-switch::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: white;
+  transition: transform 140ms ease;
+}
+.toggle-switch:checked { background: #23a55a; }
+.toggle-switch:checked::after { transform: translateX(16px); }
+
+.pane-body {
+  flex: 1;
+  position: relative;
+  min-height: 0;
+  display: flex;
+}
+
+webview {
+  flex: 1;
+  width: 100%;
+  height: 100%;
+  border: none;
+  background: #313338;
+}
+
+/* Empty cells shown when the layout has more slots than accounts. */
+.empty-cell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #1a1b1e;
+  border: 1px dashed #2b2d31;
+}
+.pane.empty { align-items: center; justify-content: center; }
+.empty-inner {
+  text-align: center;
+  padding: 30px;
+  color: #80848e;
+}
+.empty-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: #b5bac1;
+  margin-bottom: 4px;
+}
+.empty-sub {
+  font-size: 12px;
+  margin-bottom: 16px;
+}
+.empty-add {
+  background: #2b2d31;
+  color: #dbdee1;
+  border: 1px solid #3a3c42;
+  padding: 8px 18px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 500;
+  transition: all 120ms ease;
+}
+.empty-add:hover { background: #3a3c42; border-color: #4a4c52; }
