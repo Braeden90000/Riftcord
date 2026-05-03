@@ -1113,10 +1113,11 @@ const MAIN_WORLD_PATCHER = `
       return true;
     } catch (e) { return false; }
   }
-  // Attachments / embeds wrap media in an <a>. Clicking the image should
-  // open Discord's lightbox/zoom, not copy the CDN URL, so we bail out
-  // when the anchor contains any media element or the click target itself
-  // is one.
+  // Only treat the click as "media" when the actual click target (or one
+  // of its ancestors up to the anchor) IS a media element. Don't bail
+  // just because the anchor *contains* an image somewhere — embed cards
+  // wrap title/description/thumbnail in one anchor, and we want clicks
+  // on the title text to still copy.
   function isMediaClick(anchor, target) {
     const MEDIA = ['IMG', 'VIDEO', 'CANVAS', 'PICTURE', 'SOURCE', 'SVG'];
     let n = target;
@@ -1124,7 +1125,7 @@ const MAIN_WORLD_PATCHER = `
       if (MEDIA.indexOf(n.tagName) !== -1) return true;
       n = n.parentNode;
     }
-    return anchor.querySelector('img, video, canvas, picture') !== null;
+    return false;
   }
   function ccToast(msg) {
     const t = document.createElement('div');
